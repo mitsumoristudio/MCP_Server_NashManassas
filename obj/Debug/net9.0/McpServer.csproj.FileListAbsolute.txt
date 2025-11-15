@@ -65,3 +65,10 @@
 /Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/obj/Debug/net9.0/McpServer.pdb
 /Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/obj/Debug/net9.0/McpServer.genruntimeconfig.cache
 /Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/obj/Debug/net9.0/ref/McpServer.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/obj/Debug/net9.0/McpServer.sourcelink.json
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/mcpdotnet.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/McpDotNet.Extensions.AI.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/Microsoft.Extensions.AI.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/Microsoft.Extensions.Caching.Abstractions.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/Newtonsoft.Json.dll
+/Users/satoshimitsumori/RiderProjects/Nash_Manassas/McpServer/bin/Debug/net9.0/System.Net.WebSockets.WebSocketProtocol.dll

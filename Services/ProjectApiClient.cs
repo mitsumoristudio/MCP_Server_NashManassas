@@ -21,6 +21,7 @@ public class ProjectApiClient
     {
         _httpClient = httpClient;
         _httpClient.BaseAddress = new Uri("http://localhost:5000/");
+        
     }
 
     public async Task<List<ProjectResponse>> ListProjectsAsync()
@@ -34,16 +35,18 @@ public class ProjectApiClient
         return wrapper?.Items ?? new List<ProjectResponse>();
     }
     
- 
     
     public async Task<ProjectResponse> FindProjectByNameAsync(string name)
     {
-        var url = $"{_httpClient.BaseAddress}/by-description?description={Uri.EscapeDataString(name)}";
+        var url = $"search?projectName={Uri.EscapeDataString(name)}";
         var response = await _httpClient.GetAsync(url);
-        response.EnsureSuccessStatusCode();
+
+        if (!response.IsSuccessStatusCode)
+            return null;
+
         var json = await response.Content.ReadAsStringAsync();
         var project = JsonSerializer.Deserialize<ProjectResponse>(json, _jsonOptions);
-        
+
         Debug.Assert(project != null, nameof(project) + " != null");
         return project;
     }
@@ -56,10 +59,10 @@ public class ProjectApiClient
             Description = request.Description,
             Contractor = request.Contractor,
             CreatedAt = DateTime.UtcNow,
-            ProjectName = request.Projectname,
-            ProjectNumber = request.Projectnumber,
+            ProjectName = request.ProjectName,
+            ProjectNumber = request.ProjectNumber,
             Location = request.Location,
-            ProjectManager = request.Projectmanager,
+            ProjectManager = request.ProjectManager,
         };
         var jsonContent = new StringContent(JsonSerializer.Serialize(newProject, _jsonOptions), System.Text.Encoding.UTF8, "application/json");
         var response = await _httpClient.PostAsync(_httpClient.BaseAddress, jsonContent);
